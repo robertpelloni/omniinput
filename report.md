@@ -98,9 +98,17 @@ priority, owner-scoped focus tokens with scope + modality policy).
 Section 2 (multi-model consensus via Muse.ai / Edge CDP `:9222`) applies
 before locking major architectural calls. The arbitrator design is exactly
 such a call — it is queued in TODO.md and will be run through that gate when
-the design is concrete enough to critique. Not done this cycle (transition
-priority is catch-up + sync + record).
+the design is concrete enough to critique.
+
+**Blocker observed this cycle:** Edge CDP `:9222` is not listening
+(`Unable to connect to the remote server`). Muse.ai consensus cannot run
+until Edge is up with remote debugging on that port. Next cycle should
+re-check `http://127.0.0.1:9222/json/list` before attempting the design
+debate; if still down, draft the arbitrator interface offline and hold the
+lock until consensus is possible.
 
 ---
 
 *Transition record complete: caught up / merged / no conflicts.*
+*Builder loop started: gap extraction done (TODO.md / ROADMAP.md), consensus
+gate blocked on Edge CDP, arbitrator design next.*
