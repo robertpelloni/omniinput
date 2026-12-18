@@ -1,5 +1,48 @@
 # OmniInput — Report
 
+## 2026-12-18 — PROMPT TRANSITION (cycle 2)
+
+**Status: CAUGHT UP / MERGED / NO CONFLICTS**
+
+### 1. Caught up
+Read `report.md` (prior transition record), `TODO.md`, `ROADMAP.md`,
+`prompts.txt`, project record
+(`…\memory\projects\64a55684-…\MEMORY.md`), and the four M0 source files.
+Established state:
+
+- **Done:** repo + 4 bcs-extracted sources + README; prompts.txt canonical
+  builder prompt (SHA-256 `7ead75ea…8b316ae`, re-verified this cycle —
+  byte-identical to fleet `prompt-cycle.txt`); TODO/ROADMAP gap extraction;
+  prior transition record. All on `origin/main`.
+- **In flight:** nothing uncommitted, no stashes, no feature branches.
+- **Changed since last run:** Edge CDP `:9222` is now **up** (was down at
+  the prior cycle). Tab scan: Bitwarden, Tampermonkey, Browser MCP, M365
+  Copilot, extension setup pages, `edge://newtab` — **no Muse.ai chat tab
+  for this project**. Consensus gate therefore still blocked, now on the
+  missing Muse.ai thread rather than on CDP.
+
+### 2. Sync merge
+- Tree clean before sync; nothing to commit, nothing stranded, nothing
+  overwritten. No stashes.
+- `git fetch origin`: `main` == `origin/main` at `7ae441c`. Nothing waiting
+  to pull. **No conflicts.**
+- Pause flags `PAUSED-T1` / `PAUSED-T2`: absent.
+
+### 3. Builder loop
+Per prior cycle's plan and the report steering note: consensus cannot run
+(no Muse.ai thread), so the arbitrator interface was **drafted offline**
+in `ARBITRATOR-DESIGN.md`. **API lock is held** — the draft is explicitly
+unlocked pending multi-model consensus (open questions Q1–Q4 inside).
+
+Next cycle: re-scan `http://127.0.0.1:9222/json/list` for a Muse.ai tab; if
+present, run the design through the §2 debate and lock/revise from the
+consensus. If still absent, either open the Muse.ai thread (needs Robert's
+word on which surface/thread is canonical for this repo) or keep holding
+the lock and progress Tier 2 items that need no design lock (build
+scaffolding).
+
+---
+
 ## 2026-12-18 — PROMPT TRANSITION (Dec 18, 2026, Robert's ruling)
 
 **Status: CAUGHT UP / MERGED / NO CONFLICTS**
