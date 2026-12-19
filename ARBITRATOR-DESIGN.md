@@ -143,3 +143,44 @@ candidate set, all-ineligible set.
 - Adapters into bcs `QApplication` wiring (M5).
 - Rewriting `BtkInputOwner` / `BtkFocusToken` in place — they stay
   byte-identical reference vocabulary.
+
+---
+
+## 8. Decision-table test matrix (design artifact — NOT an API lock)
+
+Expected outcomes for the planned unit tests. Written while the API lock
+is held; concrete type names depend on Q1–Q4. Each row is one case; the
+`Rule` column is the binding stage/rule from §3.
+
+Notation: `tok` = candidate token, `own` = its owner. Scope order used in
+`narrower` comparisons: Widget < Window < Application < Workspace < Global.
+`pri` = token priority unless said otherwise.
+
+| Case | Setup | Rule | Expected |
+|---|---|---|---|
+| T01 empty set | no candidates | — | winner empty; `losses` empty |
+| T02 all ineligible | active=0 on every tok | A1 | winner empty; every loss `InactiveToken` |
+| T03 unknown owner | tok.ownerId not in owner set | A2 | that tok loses `UnknownOwner`; others proceed |
+| T04 missing capability | own lacks event modality capability | A3 | that tok loses `MissingCapability` |
+| T05 scope too narrow | tok scope Widget, event surface is a Window sibling | A4 | loss `ScopeMismatch` |
+| T06 scope exact | tok scope Window, event surface that same window | A4 pass | remains eligible |
+| T07 scope ancestor | tok scope Application, event surface is a widget under it | A4 pass | remains eligible |
+| T08 scope parent string trap | tok for window `w1`, event on `w2` | A4 | loss `ScopeMismatch` (no string-prefix matching) |
+| T09 SystemExclusive wins | one SystemExclusive + two Shared | B1 | SystemExclusive wins immediately; others `ExcludedByPolicy` |
+| T10 two SystemExclusive | two SystemExclusive present | B1 | **invalid input / undecided** — design must pick: reject both, or fall to C. Open item for consensus (tied to Q3/Q4) |
+| T11 ApplicationExclusive | AE tok + Shared tok, same application | B2 | Shared excluded `ExcludedByPolicy` |
+| T12 WindowExclusive domain | WE tok for `w1` + Shared tok for `w2` | B2/B3 | Shared survives (different window domain) |
+| T13 OwnerExclusive domain | OE tok on owner A + Shared tok on owner B | B2/B3 | Shared survives (different owner) |
+| T14 Shared never excludes | two Shared, both eligible | B3 | both reach Stage C |
+| T15 priority | two eligible, pri 10 vs pri 5 | C1 | pri 10 wins |
+| T16 priority tie → scope | pri equal; scopes Widget vs Window | C2 | Widget (narrower) wins |
+| T17 scope tie → owner pri | pri equal, scope equal; owner pri 3 vs 1 | C3 | owner pri 3 wins |
+| T18 full tie | pri, scope, owner pri all equal | C4 | deterministic per Q3 (draft: local first, then lexicographic tokenId) |
+| T19 inactive among eligible | one inactive + one active | A1 then C | active wins; inactive `InactiveToken` |
+| T20 mixed losses | 3 cands: inactive, unknown owner, one valid | A1+A2+C | valid wins; other two get their A-rule reasons |
+| T21 winner reason recorded | any winning case | output | `reason` names the binding rule (B1 / C1 / …) |
+| T22 losses complete | any case with rejects | output | every non-winner appears in `losses` with a reason |
+| T23 no eligible after filters | all fail A3 | A3 | winner empty; losses = all candidates |
+
+These rows are the acceptance checklist for the arbitrator unit tests once
+Q1–Q4 are locked. Do not implement them against the draft signatures.

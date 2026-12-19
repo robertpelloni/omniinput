@@ -69,17 +69,42 @@ Init / gap status (unchanged facts, re-verified):
   `cmake -S . -B build && cmake --build build && ctest --test-dir build`.
 - Tier 1 (Arbitrator v0) stays behind the consensus gate.
 
+### Builder-loop first pass on v3 (same cycle, after the transition record)
+
+Verified this pass (claims discipline):
+
+- **Edge CDP `:9222` — verified up.** Tab list shows `https://muse.ai/` (main
+  app, **not** an omniinput thread) plus unrelated tabs. **Consensus gate
+  remains blocked** — no omniinput Muse.ai thread. Do not post the arbitrator
+  design into the main chat.
+- **Qt6 / Qt5 Core — verified still not installed** (`cmake --find-package`
+  → not found). Scaffolding remains unverified. Also note: `--find-package`
+  emits an MSVC-detection error alongside the not-found result; the not-found
+  conclusion stands either way.
+- **Pause flags** `PAUSED-T1` / `PAUSED-T2` — verified absent.
+
+Tier 3 baseline slice landed (no design lock needed):
+- `ARBITRATOR-DESIGN.md` §8 — concrete decision-table test matrix (T01–T23)
+  for the planned arbitrator unit tests. **No implementation** against draft
+  signatures. Surfaced **T10** (two `SystemExclusive` tokens) as a genuine
+  undecided case for the Q3/Q4 consensus — draft did not cover it.
+
+Nothing else actionable this cycle without Robert (Muse thread) or Qt.
+Idling until the next loop tick or a new directive.
+
 ### Operational status
 
 - **What isn't working:** Muse.ai consensus cannot run — no omniinput thread
-  in Edge CDP `:9222`. **Blocker: Robert must name/open the canonical Muse.ai
-  thread for this repo** (or lift the requirement).
+  in Edge CDP `:9222` (verified this pass: only `https://muse.ai/` main app).
+  **Blocker: Robert must name/open the canonical Muse.ai thread for this
+  repo** (or lift the requirement).
 - **What isn't running that should be:** nothing in-repo (vocabulary library,
   no runtime yet).
 - **Next actions:** (1) install Qt Core and verify cmake configure/build/smoke;
-  (2) when a Muse.ai thread exists, run `ARBITRATOR-DESIGN.md` §6 through the
-  §2 debate and lock/revise Q1–Q4; (3) implement arbitrator against the locked
-  design. Builder loop runs on v3 from the next cycle.
+  (2) when a Muse.ai thread exists, run `ARBITRATOR-DESIGN.md` §6 Q1–Q4 **and
+  §8 T10** through the §2 debate and lock/revise; (3) implement arbitrator
+  against the locked design. Builder loop runs on v3; next cron tick `7ad6840c`
+  (`*/30 * * * *`, rounded from 29m).
 
 ---
 
