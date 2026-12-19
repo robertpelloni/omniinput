@@ -1,157 +1,92 @@
 # OmniInput — Report
 
-## 2026-12-18 — PROMPT TRANSITION (cycle 2)
-
-**Status: CAUGHT UP / MERGED / NO CONFLICTS**
-
-### 1. Caught up
-Read `report.md` (prior transition record), `TODO.md`, `ROADMAP.md`,
-`prompts.txt`, project record
-(`…\memory\projects\64a55684-…\MEMORY.md`), and the four M0 source files.
-Established state:
-
-- **Done:** repo + 4 bcs-extracted sources + README; prompts.txt canonical
-  builder prompt (SHA-256 `7ead75ea…8b316ae`, re-verified this cycle —
-  byte-identical to fleet `prompt-cycle.txt`); TODO/ROADMAP gap extraction;
-  prior transition record. All on `origin/main`.
-- **In flight:** nothing uncommitted, no stashes, no feature branches.
-- **Changed since last run:** Edge CDP `:9222` is now **up** (was down at
-  the prior cycle). Tab scan: Bitwarden, Tampermonkey, Browser MCP, M365
-  Copilot, extension setup pages, `edge://newtab` — **no Muse.ai chat tab
-  for this project**. Consensus gate therefore still blocked, now on the
-  missing Muse.ai thread rather than on CDP.
-
-### 2. Sync merge
-- Tree clean before sync; nothing to commit, nothing stranded, nothing
-  overwritten. No stashes.
-- `git fetch origin`: `main` == `origin/main` at `7ae441c`. Nothing waiting
-  to pull. **No conflicts.**
-- Pause flags `PAUSED-T1` / `PAUSED-T2`: absent.
-
-### 3. Builder loop
-Per prior cycle's plan and the report steering note: consensus cannot run
-(no Muse.ai thread), so the arbitrator interface was **drafted offline**
-in `ARBITRATOR-DESIGN.md`. **API lock is held** — the draft is explicitly
-unlocked pending multi-model consensus (open questions Q1–Q4 inside).
-
-Next cycle: re-scan `http://127.0.0.1:9222/json/list` for a Muse.ai tab; if
-present, run the design through the §2 debate and lock/revise from the
-consensus. If still absent, either open the Muse.ai thread (needs Robert's
-word on which surface/thread is canonical for this repo) or keep holding
-the lock and progress Tier 2 items that need no design lock (build
-scaffolding).
-
----
-
-## 2026-12-18 — PROMPT TRANSITION (Dec 18, 2026, Robert's ruling)
+## 2026-12-18 — PROMPT ADOPTION v2 (Dec 18, 2026, Robert's ruling)
 
 **Status: CAUGHT UP / MERGED / NO CONFLICTS**
 
 ### 1. GET CAUGHT UP
 
-Established state from README.md, git history, project record
-(`C:\Users\hyper\.local\share\mimocode\memory\projects\64a55684-f6f9-402b-b18f-c6fae07d243d\MEMORY.md`),
-session memory, and the fleet record
-(`C:\Users\hyper\bobbi-system\fleet\omniinput\`).
+Read `report.md` (prior transition records), `TODO.md`, `ROADMAP.md`,
+`ARBITRATOR-DESIGN.md`, project record
+(`…\memory\projects\64a55684-…\MEMORY.md`), session notes/checkpoint,
+fleet record (`C:\Users\hyper\bobbi-system\fleet\omniinput\`), and git state.
 
-**Done:**
-- Repo created 2026-12-16 under Robert's split-by-idea direction, extracted from
-  bcs (`robertpelloni/bcs`, `src/core/kernel/`) @ `bc47926a`, byte-identical.
-- Four source files imported and committed:
-  `btkinputowner.h/.cpp` (BtkInputOwner), `btkfocustoken.h/.cpp` (BtkFocusToken).
-- README.md written: origin, contents, honest scope note (arbitration does not
-  exist as code yet — that is this project's first real development task).
-- All of the above pushed to `origin/main`.
+**Done (carried forward):**
+- Repo + 4 bcs-extracted sources (`btkinputowner.*`, `btkfocustoken.*`) + README.
+- Gap extraction (TODO.md / ROADMAP.md).
+- Cycle-1 transition record and cycle-2 transition + offline `ARBITRATOR-DESIGN.md`
+  draft (API lock held).
+- In-repo `prompts.txt` + `BUILDER-PROMPT.md` (arrived from origin this cycle).
 
-**In flight:**
-- Nothing in the working tree. No uncommitted work, no stashes, no feature
-  branches.
-- Fleet loop (`loop.ps1`) has been retrying "catch-up" since 2026-12-16 and
-  every cycle logged `catch-up produced no report.md - will retry catch-up
-  next cycle` (startup hangs / wedge kills / fast-fails on lock contention).
-  This is the first cycle to complete catch-up and produce this file.
+**In flight:** nothing uncommitted at cycle start. No stashes, no feature branches.
 
 **Changed since last run:**
-- Dec 18, 2026: builder-prompt transition directive consumed at 12:41:20
-  (`directives-acked.log`). `prompt-cycle.txt` in the fleet record is now the
-  canonical builder prompt (SHA-256
-  `7ead75eaad3655f5fd28f05f863da9478c1f4af618da4aae70c8c29ee8b316ae` —
-  verified this cycle with certutil).
-- Incoming commit from origin: `7dfec46` "Add canonical builder prompt
-  (prompts.txt) - 2026-12-18" (adds `prompts.txt`, 88 lines).
+- **Governing prompt replaced with v2** (improved edition, 13,170 bytes,
+  SHA-256 `eadb1ac0258f0b376a914ef4eb6907750c9671f63719e8f0fcd9b472d3c14e04`).
+  Verified this cycle with certutil on fleet
+  `prompt-cycle.txt` (byte-identical) and on `builder-canonical-v2.txt`.
+  Supersedes the Dec 18 v1 edition (10,181 bytes, SHA-256 `7ead75ea…8b316ae`).
+  Directive consumed at `2026-12-18 19:35:58` (`directives-acked.log`).
+  `caught-up.done` was reset for this transition cycle.
+- Incoming origin commits fast-forwarded (see §2): `1a3db95` adds
+  `BUILDER-PROMPT.md`, `0d0dcc7` updates `prompts.txt` to the new edition.
+- Edge CDP `:9222` is **up**. A Muse.ai tab exists
+  (`https://muse.ai/thread/5bcdcfb2-a3d5-4559-8620-975d43fbe1c2`), but it is
+  Robert's **main Muse chat** (side chats: UnitedBeats, AngelAgent, HyperNexus,
+  RealEstateCRM, …). **No omniinput side chat / thread** — page scan for
+  `omniinput`, `Btk`, `arbitrator`, `InputOwner` all negative. Consensus gate
+  for the arbitrator design therefore remains **blocked on the missing
+  project thread** (needs Robert's word on which surface is canonical).
+- Pause flags `PAUSED-T1` / `PAUSED-T2`: absent.
 
 ### 2. SYNC MERGE
 
-- Working tree was clean before sync; nothing to commit, nothing stranded,
-  nothing overwritten.
-- HEAD was detached at `e1e61ec`; attached to local `main` (same commit).
-- `git fetch origin` found `origin/main` ahead by 1 commit (`7dfec46`).
-- `git pull --ff-only origin main` → **fast-forward** `e1e61ec..7dfec46`.
-  Additive only (`prompts.txt` created). **No conflicts.**
-- Post-merge: `HEAD` = `main` = `origin/main` = `7dfec4604443b61e9dc937573c01eb8b28058055`.
-  Clean tree.
+- Tree clean before sync; nothing stranded, nothing overwritten. No stashes.
+- `git fetch origin`: `origin/main` was ahead by **2 commits**.
+- `git merge --ff-only origin/main` → **fast-forward** `0a8fa86..0d0dcc7`.
+  Additive only (`BUILDER-PROMPT.md` created, `prompts.txt` updated).
+  **No conflicts.**
+- Post-merge `prompts.txt` matched the v2 text but with **CRLF** line endings
+  (13,270 bytes; SHA-256 `72d66f0d…`), so its hash did not match the canonical
+  v2 hash documented in `BUILDER-PROMPT.md`. Normalized to the canonical LF
+  bytes copied from fleet `prompt-cycle.txt` → SHA-256 **`eadb1ac0…3c14e04`**
+  verified. Same content; no semantic change.
+- Post-merge HEAD = `main` = `origin/main` = `0d0dcc70f453293706e6818a34fd9bba8a48bf54`
+  (before the local docs commit below).
 
 **Conflicts: none.**
 
-### 3. BUILDER LOOP
+### 3. BUILDER LOOP (on prompt-cycle.txt v2)
 
-`prompt-cycle.txt` (fleet record) / `prompts.txt` (in-repo) is now the
-canonical builder prompt. Loop continues on it from this cycle.
+Builder-prompt v2 is now governing. Loop continues on
+fleet `prompt-cycle.txt` / in-repo `prompts.txt` from this cycle.
 
-Builder-prompt init applied to this repo (focus: `${CWD}` only):
-
-- **No submodules.** Single small C++ library. Git sanitization is the
-  fast-forward above.
-- **No UI surface exists.** Parity-first UI / dashboard / CDP route-crawl /
-  white-label sections of the builder prompt are N/A this cycle — nothing to
-  crawl. Edge CDP + Muse.ai dual-agent QA will matter when a demo or test
-  harness surface exists.
-- **Gap extraction → see TODO.md / ROADMAP.md** (written this cycle).
-
-### Gap extraction (core vision vs. code)
-
-Vision (README): generic multi-user input ownership primitives — a vocabulary
-for local and networked collaborative input (owners, devices, capabilities,
-priority, owner-scoped focus tokens with scope + modality policy).
-
-| Area | State |
-|---|---|
-| Owner vocabulary (`BtkInputOwner`) | Extracted, complete as vocabulary |
-| Focus-token vocabulary (`BtkFocusToken`) | Extracted, complete as vocabulary |
-| Arbitration (resolve competing owners/tokens in event routing) | **Missing — first real dev task** |
-| Qt-free / toolkit-neutral port | Not started (future work, noted in README) |
-| Build system (CMake/etc.) | Missing — files are loose sources |
-| Tests | Missing |
-| Core docs (VISION/TODO/ROADMAP/CHANGELOG/VERSION) | Missing until this cycle |
+Init / gap status (updated this cycle):
+- Single small C++ library, no submodules. Git sanitization = the fast-forward
+  above + the LF normalization commit.
+- No UI surface exists → parity-first UI / dashboard / CDP route-crawl /
+  white-label sections remain **N/A**.
+- **Consensus gate blocked** (no Muse.ai thread for this repo). Arbitrator
+  API stays **unlocked**; `ARBITRATOR-DESIGN.md` draft stands with open
+  questions Q1–Q4. Do not implement against the draft signatures.
+- **Tier 2 this cycle (needs no design lock): build scaffolding** — CMake so
+  the four extracted sources compile and tests can attach. Core docs
+  (`VISION.md`, `CHANGELOG.md`, `VERSION.md`) queued with it.
+- Tier 1 (Arbitrator v0) stays behind the consensus gate.
 
 ### Operational status
 
-- **What isn't working:** fleet loop catch-up never produced report.md for
-  ~2 days (see console.log: wedge kills, startup hangs, fast-fails on lock
-  contention). Root cause of this cycle's success: read project state
-  directly instead of relying on prior reports.
-- **What isn't running that should be:** nothing in-repo; this is a source
-  vocabulary library with no runtime.
-- **Next actions:** see TODO.md. Priority 1 is the host-toolkit-neutral
-  arbitrator against the extracted vocabulary. Build scaffolding + tests
-  come with it.
-
-### Builder-prompt steering note
-
-Section 2 (multi-model consensus via Muse.ai / Edge CDP `:9222`) applies
-before locking major architectural calls. The arbitrator design is exactly
-such a call — it is queued in TODO.md and will be run through that gate when
-the design is concrete enough to critique.
-
-**Blocker observed this cycle:** Edge CDP `:9222` is not listening
-(`Unable to connect to the remote server`). Muse.ai consensus cannot run
-until Edge is up with remote debugging on that port. Next cycle should
-re-check `http://127.0.0.1:9222/json/list` before attempting the design
-debate; if still down, draft the arbitrator interface offline and hold the
-lock until consensus is possible.
+- **What isn't working:** Muse.ai consensus cannot run — the open Muse tab is
+  the main chat, not an omniinput thread. **Blocker: Robert must name/open
+  the canonical Muse.ai thread for this repo** (or lift the requirement).
+- **What isn't running that should be:** nothing in-repo (vocabulary library,
+  no runtime yet).
+- **Next actions:** (1) CMake + compile the extracted vocabulary (this cycle);
+  (2) when a Muse.ai thread exists, run `ARBITRATOR-DESIGN.md` §6 through the
+  §2 debate and lock/revise Q1–Q4; (3) implement arbitrator against the
+  locked design.
 
 ---
 
 *Transition record complete: caught up / merged / no conflicts.*
-*Builder loop started: gap extraction done (TODO.md / ROADMAP.md), consensus
-gate blocked on Edge CDP, arbitrator design next.*
+*Builder loop running on prompt-cycle.txt v2 (SHA-256 eadb1ac0…3c14e04).*

@@ -18,10 +18,13 @@ Immediate tasks and bug fixes. Long-horizon milestones live in `ROADMAP.md`.
 
 ## Tier 2 — Active Supporting
 
-- [ ] **Build scaffolding** — CMake (or equivalent) so the library compiles
-  and tests run. Files are currently loose sources with no build system.
-- [ ] **Core docs** — `VISION.md`, `CHANGELOG.md`, `VERSION.md` per builder
-  prompt §5. Keep `README.md` as the human-facing overview.
+- [x] **Build scaffolding** — `CMakeLists.txt` + `tests/smoke.cpp` (2026-12-18).
+  **Blocker:** Qt6/Qt5 Core is not installed on this machine, so `cmake`
+  configure cannot complete and the smoke test cannot run yet. Install Qt
+  (or point `CMAKE_PREFIX_PATH` at an existing Qt) then:
+  `cmake -S . -B build && cmake --build build && ctest --test-dir build`.
+- [x] **Core docs** — `VISION.md`, `CHANGELOG.md`, `VERSION.md` written
+  2026-12-18. Keep `README.md` as the human-facing overview.
 - [ ] **Qt-free vocabulary port** — toolkit-neutral form of the two types
   (README flags this as ordinary future work; do it once the arbitrator
   interface is settled so the port serves a real consumer).
