@@ -69,9 +69,15 @@ Init / gap status (updated this cycle):
 - **Consensus gate blocked** (no Muse.ai thread for this repo). Arbitrator
   API stays **unlocked**; `ARBITRATOR-DESIGN.md` draft stands with open
   questions Q1–Q4. Do not implement against the draft signatures.
-- **Tier 2 this cycle (needs no design lock): build scaffolding** — CMake so
-  the four extracted sources compile and tests can attach. Core docs
-  (`VISION.md`, `CHANGELOG.md`, `VERSION.md`) queued with it.
+- **Tier 2 landed this cycle (no design lock needed):**
+  - `CMakeLists.txt` — static lib target over the 4 extracted sources
+    (requires Qt6/Qt5 Core) + CTest smoke test `tests/smoke.cpp`.
+  - Core docs: `VISION.md`, `CHANGELOG.md`, `VERSION.md`.
+  - `.gitignore` for build artifacts.
+  - **Honest blocker:** Qt Core is not installed on this machine
+    (`cmake --find-package` → Qt6/Qt5 not found), so configure/compile/
+    test could not be verified this cycle. Scaffolding is ready; install
+    Qt and run `cmake -S . -B build && cmake --build build && ctest --test-dir build`.
 - Tier 1 (Arbitrator v0) stays behind the consensus gate.
 
 ### Operational status
@@ -81,10 +87,10 @@ Init / gap status (updated this cycle):
   the canonical Muse.ai thread for this repo** (or lift the requirement).
 - **What isn't running that should be:** nothing in-repo (vocabulary library,
   no runtime yet).
-- **Next actions:** (1) CMake + compile the extracted vocabulary (this cycle);
-  (2) when a Muse.ai thread exists, run `ARBITRATOR-DESIGN.md` §6 through the
-  §2 debate and lock/revise Q1–Q4; (3) implement arbitrator against the
-  locked design.
+- **Next actions:** (1) install Qt Core and verify `cmake` configure/build/
+  smoke test; (2) when a Muse.ai thread exists, run `ARBITRATOR-DESIGN.md` §6
+  through the §2 debate and lock/revise Q1–Q4; (3) implement arbitrator
+  against the locked design.
 
 ---
 
