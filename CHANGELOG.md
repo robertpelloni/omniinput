@@ -10,8 +10,9 @@ All notable changes to this project are documented here.
 - `tests/smoke.cpp` — owner/token construction, validity, capability,
   ownership, scope, modality, and active-flag checks.
 - `VISION.md`, `CHANGELOG.md`, `VERSION.md` (builder prompt §5 core docs).
-- `BUILDER-PROMPT.md` / `prompts.txt` — canonical builder prompt v2
-  (13,170 bytes, SHA-256 `eadb1ac0…3c14e04`).
+- `BUILDER-PROMPT.md` / `prompts.txt` — canonical builder prompt, adopted
+  lineage v1 → v2 → **v3** (One UI by Default, 13,446 bytes,
+  SHA-256 `33c2adec…f2340`).
 - `ARBITRATOR-DESIGN.md` — offline arbitrator v0 design draft (API unlocked
   pending multi-model consensus).
 
