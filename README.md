@@ -1,5 +1,10 @@
 # OmniInput
 
+## Status — Dec 29, 2026
+
+**PAUSED — paused by declaration.** This project's fleet tab is one of the eight paused by declaration (Dec 2026). The extraction recorded below is complete and verified (Dec 16, 2026); the project is not under active development. Paused is a declared state, not abandonment.
+**Open item, stated plainly:** the input arbitrator — the first real development task named below — was approved on Dec 16, 2026 and has not been built; its go-ahead is still Robert's to give. Until then this repository holds the ownership/focus vocabulary only, exactly as the honest scope note below describes.
+
 Generic multi-user input ownership primitives: a vocabulary for local
 and networked collaborative input — who owns which devices, with what
 capabilities, and who holds focus on which surface.
@@ -44,7 +49,3 @@ diagnostics through its QApplication layer, which is toolkit-specific
 and stayed in bcs. What split out is the vocabulary the arbitration
 would operate on. Building the arbitrator against this vocabulary,
 host-toolkit-neutrally, is this project's first real development task.
-
-## Status
-
-Alpha, extracted 2026-12-16 byte-identical from bcs.
