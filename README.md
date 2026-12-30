@@ -2,8 +2,8 @@
 
 ## Status — Dec 29, 2026
 
-**PAUSED — paused by declaration.** This project's fleet tab is one of the eight paused by declaration (Dec 2026). The extraction recorded below is complete and verified (Dec 16, 2026); the project is not under active development. Paused is a declared state, not abandonment.
-**Open item, stated plainly:** the input arbitrator — the first real development task named below — was approved on Dec 16, 2026 and has not been built; its go-ahead is still Robert's to give. Until then this repository holds the ownership/focus vocabulary only, exactly as the honest scope note below describes.
+**ACTIVE — woken by Robert's ruling.** This project's fleet tab was one of the eight paused by declaration (Dec 2026); on Dec 29, 2026 Robert approved the BDK wakeups and, separately, the OmniInput arbitrator go-ahead. The extraction recorded below is complete and verified (Dec 16, 2026).
+**The arbitrator is built.** The input arbitrator — the first real development task named below, approved Dec 16, 2026 and unbuilt since — was implemented on Dec 29, 2026: a toolkit-neutral core (`btkinputarbitrator.h/.cpp`) plus thin Qt adapters (`btkqtadapters.h/.cpp`), with the design's decision-table tests (T01–T23) passing with and without Qt present. The API-lock record, including how the consensus step actually went, is `CONSENSUS.md`. The honest scope note below has been updated to match.
 
 Generic multi-user input ownership primitives: a vocabulary for local
 and networked collaborative input — who owns which devices, with what
@@ -33,19 +33,33 @@ Source state at split: bcs master @ `bc47926a`.
   surface id, scope (Widget / Window / Application / Workspace /
   Global), modality policy (Shared / OwnerExclusive / WindowExclusive /
   ApplicationExclusive / SystemExclusive), priority, active flag.
+- `btkinputarbitrator.h/.cpp` — `omniinput::InputArbitrator`: the
+  M1 arbitrator. Toolkit-neutral (standard C++17, no Qt): given one
+  event and a set of (owner, token) claims, it returns the winning
+  claim, the rule that decided it, and a loss reason for every
+  rejected candidate, per the decision table in
+  `ARBITRATOR-DESIGN.md` §3.
+- `btkqtadapters.h/.cpp` — thin conversions from the two Qt types
+  above to the arbitrator's neutral value types.
+- `tests/arbitrator_tests.cpp` — the design's decision-table matrix
+  (T01–T23) as executable checks; `tests/smoke.cpp` covers the
+  vocabulary.
 
-The two types depend only on QtCore basics (QString, QStringList,
-QFlags) as extracted. Porting the vocabulary to a Qt-free or other
-toolkit form is ordinary future work for this repo, not done at split.
+The two vocabulary types depend only on QtCore basics (QString,
+QStringList, QFlags) as extracted. The arbitrator core does not
+depend on Qt at all; in the CMake build Qt is optional — without it,
+the vocabulary library and adapters are skipped and the arbitrator
+core and its tests still build. Porting the vocabulary itself to a
+Qt-free form (ROADMAP M3) is ordinary future work, not done here.
 
 ## Honest scope note
 
-Arbitration — actually resolving competing owners/tokens in an event
-routing layer — does **not** exist as code yet, here or in bcs. The
-focus-token header states the design intent ("owner-scoped focus
-tokens that can later drive arbitration in the GUI event routing
-layer"); bcs additionally wires owner-scoped modality and focus
-diagnostics through its QApplication layer, which is toolkit-specific
-and stayed in bcs. What split out is the vocabulary the arbitration
-would operate on. Building the arbitrator against this vocabulary,
-host-toolkit-neutrally, is this project's first real development task.
+Arbitration — resolving competing owners/tokens — exists as code in
+this repo as of Dec 29, 2026 (the arbitrator above), host-toolkit-
+neutrally, against this vocabulary. What does **not** exist yet:
+wiring into a real event-routing layer. bcs wires owner-scoped
+modality and focus diagnostics through its QApplication layer, which
+is toolkit-specific and stayed in bcs; connecting bcs (or any host)
+to this arbitrator is ROADMAP M5 adapter work, not done. The
+arbitrator's own lifecycle surface stops at the single-event decision:
+no owner registry, no join/leave, no network transport (M4).

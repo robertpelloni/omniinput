@@ -1,11 +1,24 @@
-# OmniInput — Arbitrator v0 Design (DRAFT)
+# OmniInput — Arbitrator v0 Design
 
-**Status: DRAFT — API LOCK HELD.**
-Multi-model consensus (builder prompt §2) has not run: Edge CDP `:9222` is
-listening, but no Muse.ai chat tab for this project exists in the target
-list (checked 2026-12-18). Do not implement against this draft and do not
-treat the signatures below as settled. Open questions are listed at the
-end and must go through consensus before the API is locked.
+**Status: LOCKED for v0 — 2026-12-29.** Implemented as
+`btkinputarbitrator.h/.cpp` (+ `btkqtadapters.h/.cpp`), decision-table
+tests T01–T23 passing. The open questions below were resolved as
+recorded in `CONSENSUS.md`: the multi-model consensus route was
+attempted on 2026-12-29 through four API providers and returned no
+usable rulings (documented there, provider by provider); the lock
+therefore rests on this draft's own proposed defaults for Q1–Q4, the
+implementing lane's resolution of T10, and Robert's go-ahead of
+2026-12-29. The text below is the design as drafted on 2026-12-18,
+kept as the record; where the implementation completed the draft
+(the `Outranked` loss reason), CONSENSUS.md says so explicitly.
+
+**Original draft status (2026-12-18, superseded by the note above):**
+DRAFT — API LOCK HELD. Multi-model consensus (builder prompt §2) has
+not run: Edge CDP `:9222` is listening, but no Muse.ai chat tab for
+this project exists in the target list (checked 2026-12-18). Do not
+implement against this draft and do not treat the signatures below as
+settled. Open questions are listed at the end and must go through
+consensus before the API is locked.
 
 Scope: M1 on `ROADMAP.md` — host-toolkit-neutral arbitration over the M0
 vocabulary (`BtkInputOwner`, `BtkFocusToken`). Does not rewrite the
@@ -167,7 +180,7 @@ Notation: `tok` = candidate token, `own` = its owner. Scope order used in
 | T07 scope ancestor | tok scope Application, event surface is a widget under it | A4 pass | remains eligible |
 | T08 scope parent string trap | tok for window `w1`, event on `w2` | A4 | loss `ScopeMismatch` (no string-prefix matching) |
 | T09 SystemExclusive wins | one SystemExclusive + two Shared | B1 | SystemExclusive wins immediately; others `ExcludedByPolicy` |
-| T10 two SystemExclusive | two SystemExclusive present | B1 | **invalid input / undecided** — design must pick: reject both, or fall to C. Open item for consensus (tied to Q3/Q4) |
+| T10 two SystemExclusive | two SystemExclusive present | B1 | **Resolved 2026-12-29 (CONSENSUS.md):** fall to C among the SystemExclusive claimants; non-SystemExclusive claims are `ExcludedByPolicy`, losing SystemExclusive claims are `Outranked` |
 | T11 ApplicationExclusive | AE tok + Shared tok, same application | B2 | Shared excluded `ExcludedByPolicy` |
 | T12 WindowExclusive domain | WE tok for `w1` + Shared tok for `w2` | B2/B3 | Shared survives (different window domain) |
 | T13 OwnerExclusive domain | OE tok on owner A + Shared tok on owner B | B2/B3 | Shared survives (different owner) |

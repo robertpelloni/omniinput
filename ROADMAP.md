@@ -15,10 +15,11 @@ layer that resolves competing claims. Host-toolkit-neutral.
 `BtkInputOwner` + `BtkFocusToken` extracted byte-identical from bcs.
 Qt-dependent as extracted. No arbitration.
 
-### M1 — Arbitrator v0 (NEXT)
+### M1 — Arbitrator v0 (DONE, 2026-12-29)
 Host-toolkit-neutral arbitration over the M0 vocabulary. Decision table
 covering priority, scope containment, modality policy, token activity.
-Unit-tested. No toolkit types in the interface.
+Unit-tested (T01–T23). No toolkit types in the interface. API-lock
+record: `CONSENSUS.md`.
 
 ### M2 — Buildable library
 CMake (or equivalent), tests wired to CI-able commands, `VERSION.md`
